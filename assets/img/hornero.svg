@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración de un hornero sobre su nido de barro al atardecer">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#2b3a67"/>
+      <stop offset="42%" stop-color="#8a6aa0"/>
+      <stop offset="68%" stop-color="#e08a3c"/>
+      <stop offset="100%" stop-color="#f6d08a"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"  stop-color="#fff3d0" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#ffd98a" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffd98a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#6a4a2a"/>
+      <stop offset="100%" stop-color="#2a1c12"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <!-- Sun glow -->
+  <circle cx="1120" cy="560" r="360" fill="url(#sun)"/>
+  <circle cx="1120" cy="560" r="86" fill="#fff2c8" opacity="0.9"/>
+
+  <!-- Distant hills -->
+  <path d="M0,640 C260,585 520,620 820,600 C1100,582 1360,612 1600,585 L1600,900 L0,900 Z" fill="#7a5a3a" opacity="0.55"/>
+  <path d="M0,700 C300,665 560,700 900,680 C1220,662 1420,700 1600,676 L1600,900 L0,900 Z" fill="#4a3320" opacity="0.85"/>
+
+  <!-- Ground foreground -->
+  <path d="M0,760 C320,735 640,770 960,758 C1240,748 1420,772 1600,756 L1600,900 L0,900 Z" fill="url(#ground)"/>
+
+  <!-- Branch -->
+  <path d="M60,905 C260,760 430,742 700,742 L760,742 C700,760 560,772 470,800 C360,835 220,880 120,910 Z" fill="#231710"/>
+  <path d="M470,760 C560,748 640,748 720,742" stroke="#3a281a" stroke-width="10" fill="none" stroke-linecap="round"/>
+
+  <!-- Clay nest (dome) -->
+  <g>
+    <ellipse cx="470" cy="690" rx="150" ry="120" fill="#3a2718"/>
+    <ellipse cx="470" cy="700" rx="150" ry="108" fill="#4a3016"/>
+    <!-- entrance hole -->
+    <path d="M540,700 C560,720 560,772 520,792 C486,808 470,780 474,742 C478,712 512,690 540,700 Z" fill="#1a1009"/>
+    <!-- texture strokes -->
+    <path d="M340,690 C400,676 540,676 600,692" stroke="#5c3c1e" stroke-width="5" fill="none" opacity="0.6"/>
+    <path d="M336,724 C400,714 470,712 548,724" stroke="#5c3c1e" stroke-width="5" fill="none" opacity="0.5"/>
+  </g>
+
+  <!-- Hornero silhouette perched on the nest -->
+  <g fill="#1c120a">
+    <!-- tail -->
+    <path d="M356,540 C330,560 316,584 322,606 C336,596 360,584 380,576 Z"/>
+    <!-- body -->
+    <path d="M360,560 C360,512 404,486 452,492 C500,498 520,540 508,578 C498,610 452,624 410,614 C378,606 360,588 360,560 Z"/>
+    <!-- head -->
+    <circle cx="500" cy="500" r="34"/>
+    <!-- beak -->
+    <path d="M532,500 L578,506 L534,516 Z"/>
+    <!-- legs -->
+    <path d="M430,616 L426,650" stroke="#1c120a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M462,616 L468,650" stroke="#1c120a" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <!-- eye highlight -->
+  <circle cx="508" cy="494" r="4.5" fill="#e08a3c"/>
+
+  <!-- Grass blades -->
+  <g stroke="#1a1009" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.9">
+    <path d="M120,900 C112,848 96,824 84,800"/>
+    <path d="M150,900 C150,856 158,828 172,806"/>
+    <path d="M1360,900 C1352,852 1338,828 1326,808"/>
+    <path d="M1400,900 C1400,858 1410,830 1426,810"/>
+    <path d="M1440,900 C1444,860 1436,834 1420,814"/>
+  </g>
+</svg>

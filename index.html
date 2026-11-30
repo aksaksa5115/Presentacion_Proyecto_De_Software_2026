@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto de software — Organización del backend</title>
+  <meta name="description" content="Presentación del Proyecto de software sobre la organización del backend." />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="deck" id="deck">
+
+    <!-- ARRIBA CENTRO: nodos de secciones + título de la sección actual -->
+    <header class="deck-top">
+      <p class="section-title" id="sectionTitle">Portada</p>
+      <ol class="nodes" id="nodes" aria-label="Secciones de la presentación"></ol>
+    </header>
+
+    <!-- VIEWPORT: pista con las diapositivas -->
+    <main class="viewport">
+      <div class="track" id="track">
+
+        <!-- Slide 1: Portada -->
+        <section class="slide slide--cover" data-section="Portada" aria-label="Portada">
+          <div class="slide-content cover-content">
+            <h1 class="cover-title">Proyecto de software</h1>
+            <p class="cover-subtitle">Tema: Arquitectura e implementación de la aplicación privada</p>
+          </div>
+        </section>
+
+        <!-- Slide 2: Integrantes -->
+        <section class="slide slide--team" data-section="Integrantes" aria-label="Integrantes">
+          <div class="slide-content team-content">
+            <h2 class="team-title">Integrantes</h2>
+            <ul class="team-grid">
+              <li class="member-card">
+                <img class="member-avatar" src="assets/img/aksaksa.png" alt="Foto de Martin Fuentes" loading="lazy" />
+                <h3 class="member-name">Martin Fuentes</h3>
+                <a class="member-handle" href="https://github.com/aksaksa5115" target="_blank" rel="noopener">@aksaksa5115</a>
+              </li>
+              <li class="member-card">
+                <img class="member-avatar" src="assets/img/nanunanis.png" alt="Foto de Nahir Piancazza" loading="lazy" />
+                <h3 class="member-name">Nahir Piancazza</h3>
+                <a class="member-handle" href="https://github.com/nanunanis" target="_blank" rel="noopener">@nanunanis</a>
+              </li>
+              <li class="member-card">
+                <img class="member-avatar" src="assets/img/aaron.png" alt="Foto de Aaron Mendez" loading="lazy" />
+                <h3 class="member-name">Aaron Mendez</h3>
+                <a class="member-handle" href="https://github.com/AaronJMDamico" target="_blank" rel="noopener">@AaronJMDamico</a>
+              </li>
+              <li class="member-card">
+                <img class="member-avatar" src="assets/img/soso.png" alt="Foto de Sofia Garehichi" loading="lazy" />
+                <h3 class="member-name">Sofia Garehichi</h3>
+                <a class="member-handle" href="https://github.com/sosogarehichi" target="_blank" rel="noopener">@sosogarehichi</a>
+              </li>
+              <li class="member-card">
+                <img class="member-avatar" src="assets/img/hans.png" alt="Foto de Hans Niggli" loading="lazy" />
+                <h3 class="member-name">Hans Niggli</h3>
+                <a class="member-handle" href="https://github.com/HansNiggli" target="_blank" rel="noopener">@HansNiggli</a>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Slide 3: Índice -->
+        <section class="slide slide--index" data-section="Índice" aria-label="Índice">
+          <div class="slide-bg" aria-hidden="true"></div>
+          <div class="slide-overlay" aria-hidden="true"></div>
+          <div class="slide-content index-content">
+            <h2 class="index-title">Índice</h2>
+            <ul class="index-grid">
+              <li class="index-card">
+                <span class="index-num" aria-hidden="true">1</span>
+                <h3 class="index-name">Organización del backend</h3>
+                <p class="index-desc">Estructura modular en Flask y separación de las rutas mediante Blueprints.</p>
+              </li>
+              <li class="index-card">
+                <span class="index-num" aria-hidden="true">2</span>
+                <h3 class="index-name">Patrón MVC</h3>
+                <p class="index-desc">Cómo separamos controladores, modelos de negocio y plantillas Jinja con layout.html y bloques.</p>
+              </li>
+              <li class="index-card">
+                <span class="index-num" aria-hidden="true">3</span>
+                <h3 class="index-name">Formularios y manejo de errores</h3>
+                <p class="index-desc">Validaciones en el servidor, mensajes flash y patrón POST/Redirect/GET (PRG).</p>
+              </li>
+              <li class="index-card">
+                <span class="index-num" aria-hidden="true">4</span>
+                <h3 class="index-name">Uso responsable de IA</h3>
+                <p class="index-desc">Herramientas y prompts utilizados, y cómo auditamos y corregimos el código sugerido.</p>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Slide 4: Organización del backend -->
+        <section class="slide slide--tools slide--blue-grid" data-section="Organización del backend" aria-label="Organización del backend">
+          <div class="slide-content tools-content">
+            <h2 class="tools-title">Organización del backend</h2>
+            <article class="backend-tree-card" aria-label="Flujo de una petición por las capas del backend">
+              <div class="architecture-app">
+                <h3>app/</h3>
+                <div class="architecture-flow">
+                  <section class="architecture-stage architecture-entry-stage">
+                    <span class="architecture-step">1 · ENTRADA</span>
+                    <h4>controllers/ + forms/</h4>
+                    <ul class="architecture-groups">
+                      <li><strong>Usuarios y acceso</strong><span>auth · user · profile · staff</span></li>
+                      <li><strong>Gestión operativa</strong><span>home · requests · catalogs · sectors</span></li>
+                      <li><strong>API y configuración</strong><span>api · settings</span></li>
+                    </ul>
+                    <div class="architecture-forms">
+                      <strong>Validación de formularios</strong>
+                      <span>Entrada de datos</span>
+                    </div>
+                  </section>
+                  <span class="architecture-flow-arrow" aria-hidden="true">→</span>
+                  <section class="architecture-stage architecture-service-stage">
+                    <span class="architecture-step">2 · PROCESAMIENTO</span>
+                    <h4>services/</h4>
+                    <ul class="architecture-details">
+                      <li><strong>Lógica de negocio</strong><span>Reglas y validaciones complejas</span></li>
+                      <li><strong>Casos de uso</strong><span>Flujos por módulo</span></li>
+                      <li><strong>Transacciones</strong><span>Commit y rollback</span></li>
+                    </ul>
+                  </section>
+                  <span class="architecture-flow-arrow" aria-hidden="true">→</span>
+                  <section class="architecture-stage architecture-data-stage">
+                    <span class="architecture-step">3 · PERSISTENCIA</span>
+                    <h4>database/</h4>
+                    <ul class="architecture-details">
+                      <li><strong>Modelos ORM</strong><span>Tablas y relaciones</span></li>
+                      <li><strong>Consultas</strong><span>Búsquedas y filtros</span></li>
+                      <li><strong>Datos iniciales</strong><span>Seeds idempotentes</span></li>
+                    </ul>
+                  </section>
+                </div>
+                <div class="architecture-support">
+                  <strong>Soporte transversal</strong>
+                  <span><code>utils/</code> · funciones compartidas</span>
+                  <span><code>config.py</code> · configuración</span>
+                  <span><code>extensions.py</code> · extensiones Flask</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Slide 5: Un Blueprint y sus rutas -->
+        <section class="slide slide--libs slide--blue-grid" data-section="Blueprints y rutas" aria-label="Blueprints y rutas">
+          <div class="slide-content shots-content blueprint-content">
+            <h2 class="section-heading">Un Blueprint y sus rutas</h2>
+            <article class="blueprint-demo">
+              <div class="blueprint-main">
+                <figure class="blueprint-register">
+                  <div class="blueprint-image-wrap">
+                    <img src="images/organization/blueprints.png" alt="Registro de blueprints de Flask; se destaca el registro de user_bp" />
+                  </div>
+                  <figcaption>Registro de Blueprints en la aplicación</figcaption>
+                </figure>
+                <section class="blueprint-definition">
+                  <p>El Blueprint de usuarios se define así:</p>
+                  <pre><code>user_bp = Blueprint(
+    "users", __name__,
+    url_prefix=<span>"/usuarios"</span>
+)</code></pre>
+                </section>
+              </div>
+              <div class="blueprint-branch" aria-hidden="true"><span>↓</span></div>
+              <div class="blueprint-routes">
+                <h3>Rutas que agrupa <code>user_bp</code></h3>
+                <ul class="blueprint-route-list">
+                  <li>
+                    <span class="route-method">GET</span>
+                    <div class="blueprint-route-card"><code><b>/usuarios</b>/</code></div>
+                  </li>
+                  <li>
+                    <span class="route-method">GET · POST</span>
+                    <div class="blueprint-route-card"><code><b>/usuarios</b>/nuevo</code></div>
+                  </li>
+                  <li>
+                    <span class="route-method">GET · POST</span>
+                    <div class="blueprint-route-card"><code><b>/usuarios</b>/editar/&lt;int:user_id&gt;</code></div>
+                  </li>
+                  <li>
+                    <span class="route-method">GET</span>
+                    <div class="blueprint-route-card"><code><b>/usuarios</b>/&lt;int:user_id&gt;</code></div>
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Slide 6: vista general del patrón MVC -->
+        <section class="slide slide--mvc-a" data-section="Patrón MVC" aria-label="Vista general del patrón MVC">
+          <div class="slide-content mvc-content mvc-overview-only">
+            <h2 class="section-heading">Capas del patrón MVC en admin/</h2>
+            <figure class="mvc-overview-main">
+              <img src="images/MVC/aaron1.png" alt="Diagrama de las capas modelo, vista y controlador en el proyecto" loading="lazy" />
+            </figure>
+          </div>
+        </section>
+
+        <!-- Slide 7: controladores, servicios y modelos -->
+        <section class="slide slide--mvc-b" data-section="Patrón MVC: controlador y modelo" aria-label="Controladores, servicios y modelos">
+          <div class="slide-content mvc-content">
+            <h2 class="section-heading">Separación de responsabilidades</h2>
+            <div class="mvc-pair">
+              <figure><img src="images/MVC/aaron2.png" alt="Archivos de acciones del controlador de usuarios" loading="lazy" /></figure>
+              <figure><img src="images/MVC/aaron3.png" alt="Flujo desde el controlador al servicio y luego al modelo" loading="lazy" /></figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 8: vista principal de la aplicación privada -->
+        <section class="slide slide--mvc-c" data-section="Patrón MVC: vista compartida" aria-label="Vista de inicio de la aplicación privada">
+          <div class="slide-content mvc-content mvc-home-content">
+            <h2 class="section-heading">Una estructura común para la aplicación privada</h2>
+            <figure class="mvc-home-shot">
+              <img src="images/organization/hans2.jpeg" alt="Pantalla de inicio con la barra de navegación y el menú lateral compartidos" loading="lazy" />
+            </figure>
+          </div>
+        </section>
+
+        <!-- Slide 9: estructura de las plantillas Jinja2 -->
+        <section class="slide slide--mvc-d" data-section="Patrón MVC: plantillas" aria-label="Estructura de plantillas Jinja2">
+          <div class="slide-content mvc-content mvc-template-content">
+            <h2 class="section-heading">Plantillas organizadas por responsabilidad</h2>
+            <div class="mvc-template-layout">
+              <figure class="mvc-template-shot">
+                <img src="images/organization/hans1.jpeg" alt="Listado de usuarios dentro de la aplicación privada" loading="lazy" />
+              </figure>
+              <section class="mvc-template-tree" aria-label="Árbol de plantillas Jinja">
+                <h3>admin/src/web/templates/</h3>
+                <pre><code>├── components/
+├── macros/
+├── menu_types/
+├── sectors/
+├── settings/
+├── staff/
+├── staff_types/
+├── users/
+├── error.html
+├── home.html
+├── layout.html
+├── login.html
+├── maintenance.html
+└── profile.html</code></pre>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 10: Uso responsable de la IA -->
+        <section class="slide slide--ai" data-section="Metodología y flujo" aria-label="Uso responsable de inteligencia artificial">
+          <div class="slide-content ai-content">
+            <h2 class="section-heading">Uso responsable de la IA</h2>
+
+            <div class="ai-board">
+              <section class="ai-info-card">
+                <div class="ai-tools-card">
+                  <h3>Herramientas utilizadas</h3>
+                  <img src="images/extras/nahir1.jpeg" alt="Logotipos de las herramientas de inteligencia artificial">
+                </div>
+
+                <div class="ai-guidelines-card">
+                  <h3><code>AGENTS.md</code> · pautas del repositorio</h3>
+                  <ul>
+                    <li><strong>MVC:</strong> sin reglas de negocio en controladores ni consultas en plantillas.</li>
+                    <li><strong>Docstrings:</strong> el código nuevo o modificado se documenta.</li>
+                    <li><strong>Errores:</strong> reproducir, leer la especificación, rastrear la petición y verificar.</li>
+                  </ul>
+                </div>
+              </section>
+
+              <section class="ai-review-card">
+                <h3>Del contexto a la integración</h3>
+                <div class="ai-review-flow">
+                  <div class="ai-flow-step"><span>1</span><p>Le damos contexto a la IA<small><code>AGENTS.md</code> + pedido</small></p></div>
+                  <span class="ai-flow-arrow" aria-hidden="true">↓</span>
+                  <div class="ai-flow-step"><span>2</span><p>Genera una propuesta</p></div>
+                  <span class="ai-flow-arrow" aria-hidden="true">↓</span>
+                  <div class="ai-flow-step"><span>3</span><p>Revisamos individualmente</p></div>
+                  <span class="ai-flow-arrow" aria-hidden="true">↓</span>
+                  <div class="ai-flow-step"><span>4</span><p>Compartimos y corregimos</p></div>
+                  <span class="ai-flow-arrow" aria-hidden="true">↓</span>
+                  <div class="ai-flow-step ai-flow-step-final"><span>5</span><p>Integramos</p></div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 11: Demo -->
+        <section class="slide slide--tools" data-section="Demo" aria-label="Demo">
+          <div class="slide-content live-content">
+            <h2 class="tools-title">Demo</h2>
+            <a class="play-button" href="https://drive.google.com/file/d/1iEkueRYQLfAh3JkFAwwzcod3SQUoNFjY/view?usp=sharing" target="_blank" rel="noopener" aria-label="Ver demo en vivo">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </a>
+          </div>
+        </section>
+
+        <!-- Slide 12: Conclusiones -->
+        <section class="slide slide--conclusions" data-section="Conclusiones" aria-label="Conclusiones">
+          <div class="slide-bg" aria-hidden="true"></div>
+          <div class="slide-overlay" aria-hidden="true"></div>
+          <div class="slide-content tools-content">
+            <h2 class="tools-title">Conclusiones</h2>
+            <ul class="tools-grid">
+
+              <li class="tool-card">
+                <span class="tool-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                  </svg>
+                </span>
+                <h3 class="tool-name">Habilidades técnicas</h3>
+                <p class="tool-desc">Desarrollo backend en Python y frontend en Streamlit.</p>
+              </li>
+
+              <li class="tool-card">
+                <span class="tool-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                </span>
+                <h3 class="tool-name">Trabajo en grupo</h3>
+                <p class="tool-desc">Organización, comunicación y trabajo colaborativo.</p>
+              </li>
+
+              <li class="tool-card">
+                <span class="tool-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </span>
+                <h3 class="tool-name">Planificación y objetivos</h3>
+                <p class="tool-desc">Manejo de tiempos de entrega, decisiones importantes y corrección de errores.</p>
+              </li>
+
+            </ul>
+          </div>
+        </section>
+
+        <!-- Slide 13: ¿Preguntas? -->
+        <section class="slide slide--cover" data-section="¿Preguntas?" aria-label="¿Preguntas?">
+          <div class="slide-content cover-content">
+            <h1 class="cover-title">¿Preguntas?</h1>
+          </div>
+        </section>
+
+        <!-- Slide 14: ¡Muchas gracias! -->
+        <section class="slide slide--cover" data-section="¡Muchas gracias!" aria-label="¡Muchas gracias!">
+          <div class="slide-content cover-content">
+            <h1 class="cover-title">¡Muchas gracias!</h1>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- CONTROLES -->
+    <button class="nav-btn nav-prev" id="prevBtn" aria-label="Diapositiva anterior">
+      <span aria-hidden="true">&#8249;</span>
+    </button>
+    <button class="nav-btn nav-next" id="nextBtn" aria-label="Diapositiva siguiente">
+      <span aria-hidden="true">&#8250;</span>
+    </button>
+
+    <!-- ABAJO CENTRO: índice de páginas -->
+    <div class="pager" id="pager" aria-live="polite">
+      <span class="pager-current" id="pagerCurrent">1</span>
+      <span class="pager-sep">/</span>
+      <span class="pager-total" id="pagerTotal">10</span>
+    </div>
+
+  </div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
