@@ -205,27 +205,6 @@ body {
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Conclusiones reutiliza el mismo fondo (hornero + bandera) que Smart Biology */
-.slide--conclusions { color: #fff; }
-.slide--conclusions .slide-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-image: url("../images/argentinian_hornero_background.png"), url("../assets/img/hornero.svg");
-  background-size: cover;
-  background-position: center;
-  filter: blur(7px) brightness(0.62);
-  transform: scale(1.06);
-}
-.slide--conclusions .slide-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    radial-gradient(120% 120% at 50% 40%, rgba(11, 24, 38, 0.15), rgba(11, 24, 38, 0.72)),
-    linear-gradient(180deg, rgba(11, 24, 38, 0.30), rgba(11, 24, 38, 0.55));
-}
-
 .eyebrow {
   margin: 0 0 16px;
   font-size: clamp(0.95rem, 1.8vw, 1.25rem);
@@ -602,116 +581,6 @@ body {
 .architecture-support code {
   color: #f6c84e;
   font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
-}
-
-.tools-grid {
-  list-style: none;
-  margin: 26px auto 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 24px;
-  max-width: 1500px;
-  text-align: left;
-}
-
-.tool-card {
-  flex: 0 1 465px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  background: var(--card);
-  border: 1px solid rgba(32, 80, 126, 0.10);
-  border-radius: var(--radius);
-  padding: 33px 36px 30px;
-  box-shadow: var(--shadow);
-  transition: transform 0.3s var(--ease), box-shadow 0.3s ease;
-}
-.tool-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 26px 50px -20px rgba(27, 39, 51, 0.5);
-}
-
-.tool-icon {
-  display: grid;
-  place-items: center;
-  width: 81px;
-  height: 81px;
-  margin-bottom: 18px;
-  border-radius: 50%;
-  color: #fff;
-  background: linear-gradient(135deg, var(--sky), var(--sky-deep));
-  box-shadow: 0 10px 22px -10px rgba(32, 80, 126, 0.75);
-}
-.tool-icon svg { width: 40px; height: 40px; }
-
-.tool-name {
-  margin: 0 0 8px;
-  font-size: 1.86rem;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.tool-desc {
-  margin: 0;
-  font-size: 1.53rem;
-  line-height: 1.45;
-  color: var(--muted);
-}
-
-.tool-chips {
-  list-style: none;
-  margin: 18px 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.tool-chips li {
-  font-size: 1.32rem;
-  font-weight: 600;
-  color: var(--sky-ink);
-  padding: 7px 18px;
-  border-radius: 999px;
-  background: rgba(116, 172, 223, 0.16);
-  border: 1px solid rgba(32, 80, 126, 0.12);
-}
-
-/* ============================================================
-   Slide "Prueba en vivo" (reutiliza el fondo de madera de Herramientas)
-   ============================================================ */
-.live-content { text-align: center; }
-
-.play-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 220px;
-  height: 220px;
-  margin-top: 48px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  color: #fff;
-  text-decoration: none;
-  background: linear-gradient(135deg, var(--sky), var(--sky-deep));
-  box-shadow: 0 20px 45px -18px rgba(32, 80, 126, 0.85), 0 0 0 8px rgba(255, 255, 255, 0.12);
-  cursor: pointer;
-  transition: transform 0.25s var(--ease), box-shadow 0.25s ease;
-}
-.play-button:hover {
-  transform: scale(1.06);
-  box-shadow: 0 26px 55px -18px rgba(32, 80, 126, 0.95), 0 0 0 8px rgba(255, 255, 255, 0.18);
-}
-.play-button:focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: 6px;
-}
-.play-button svg {
-  width: 88px;
-  height: 88px;
-  margin-left: 8px;
 }
 
 /* ============================================================
@@ -1524,7 +1393,6 @@ body {
   .member-card { padding: 14px 8px; }
   .member-avatar { width: clamp(62px, 18vw, 96px); }
   .member-name { margin: 10px 0 6px; font-size: 0.92rem; }
-  .tool-card { flex-basis: 100%; }
   .index-card { flex-basis: 100%; }
   .shots-grid { grid-template-columns: 1fr; width: min(100%, 620px); }
   .architecture-flow { grid-template-columns: 1fr; }

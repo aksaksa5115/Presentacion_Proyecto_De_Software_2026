@@ -60,7 +60,6 @@ El indicador inferior muestra la diapositiva actual y la cantidad total de diapo
 ├── images/
 │   ├── extras/                # Imagen de herramientas de IA
 │   ├── MVC/                   # Imágenes del patrón MVC
-│   ├── organization/          # Capturas de la aplicación privada
-│   └── python_libraries/      # Recursos visuales del proyecto
+│   └── organization/          # Capturas de la aplicación privada
 └── .nojekyll                  # Evita el procesamiento de Jekyll en Pages
 ```
