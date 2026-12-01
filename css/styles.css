@@ -880,11 +880,11 @@ body {
   font-size: clamp(0.78rem, 1vw, 0.92rem);
   line-height: 1.4;
 }
-.prg-stage code,
-.prg-takeaway code {
+.prg-stage code {
   color: #5a3483;
   font-weight: 800;
 }
+.prg-takeaway code { color: #74acdf; font-weight: 800; }
 .prg-connector {
   display: flex;
   flex-direction: column;
