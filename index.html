@@ -253,7 +253,73 @@
           </div>
         </section>
 
-        <!-- Slide 10: Uso responsable de la IA -->
+        <!-- Slide 10: Manejo de formularios y errores -->
+        <section class="slide slide--forms slide--blue-grid" data-section="Manejo de formularios y errores" aria-label="Manejo de formularios y errores">
+          <div class="slide-content forms-content">
+            <h2 class="section-heading">Manejo de formularios y errores</h2>
+            <img class="forms-shot" src="images/organization/soso1.png" alt="Formulario para crear un usuario con errores de validación señalados debajo de los campos" loading="lazy" />
+          </div>
+        </section>
+
+        <!-- Slide 11: Flujo POST/Redirect/GET -->
+        <section class="slide slide--forms slide--prg" data-section="Flujo PRG" aria-label="Flujo POST, Redirect, GET">
+          <div class="slide-content prg-content">
+            <h2 class="section-heading">Del envío al resultado: patrón PRG</h2>
+
+            <div class="prg-flow" aria-label="El navegador envía el formulario por POST, el servidor lo procesa y redirige, y el navegador carga el listado por GET">
+              <article class="prg-stage">
+                <svg class="prg-illustration" viewBox="0 0 300 170" role="img" aria-label="Ventana de formulario con campos y botón para crear usuario">
+                  <rect x="12" y="10" width="276" height="150" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" />
+                  <path d="M24 10h252a12 12 0 0 1 12 12v18H12V22a12 12 0 0 1 12-12Z" fill="#e9e7f1" />
+                  <circle cx="30" cy="25" r="4" fill="#e58c8c" /><circle cx="44" cy="25" r="4" fill="#e8c15c" /><circle cx="58" cy="25" r="4" fill="#76b98a" />
+                  <text x="28" y="58" fill="#243247" font-size="13" font-weight="700">Crear usuario</text>
+                  <rect x="28" y="68" width="244" height="22" rx="5" fill="#f8fafc" stroke="#cbd5e1" />
+                  <rect x="28" y="98" width="244" height="22" rx="5" fill="#f8fafc" stroke="#cbd5e1" />
+                  <rect x="190" y="130" width="82" height="19" rx="5" fill="#4a90d9" />
+                  <text x="208" y="144" fill="#fff" font-size="10" font-weight="700">Crear</text>
+                </svg>
+                <h3><span>1</span> Enviar formulario</h3>
+                <p>El navegador manda los datos con <code>POST</code>.</p>
+              </article>
+
+              <div class="prg-connector" aria-hidden="true"><span>POST</span><b>→</b></div>
+
+              <article class="prg-stage">
+                <svg class="prg-illustration" viewBox="0 0 300 170" role="img" aria-label="Servidor procesa la solicitud y responde con una redirección">
+                  <rect x="66" y="18" width="168" height="56" rx="10" fill="#eef3fb" stroke="#8da8c8" stroke-width="2" />
+                  <rect x="66" y="96" width="168" height="56" rx="10" fill="#eef3fb" stroke="#8da8c8" stroke-width="2" />
+                  <circle cx="90" cy="46" r="7" fill="#61a776" /><circle cx="90" cy="124" r="7" fill="#61a776" />
+                  <path d="M110 39h96M110 51h76M110 117h96M110 129h76" stroke="#8da8c8" stroke-width="5" stroke-linecap="round" />
+                  <path d="M150 77v14m-7-7 7 7 7-7" fill="none" stroke="#b88b17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <h3><span>2</span> Procesar y redirigir</h3>
+                <p>El servidor valida, crea el usuario y responde con una redirección.</p>
+              </article>
+
+              <div class="prg-connector" aria-hidden="true"><span>REDIRECT<br />+ GET</span><b>→</b></div>
+
+              <article class="prg-stage">
+                <svg class="prg-illustration" viewBox="0 0 300 170" role="img" aria-label="Listado de usuarios con un aviso de creación exitosa">
+                  <rect x="12" y="10" width="276" height="150" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" />
+                  <path d="M24 10h252a12 12 0 0 1 12 12v18H12V22a12 12 0 0 1 12-12Z" fill="#e9e7f1" />
+                  <circle cx="30" cy="25" r="4" fill="#e58c8c" /><circle cx="44" cy="25" r="4" fill="#e8c15c" /><circle cx="58" cy="25" r="4" fill="#76b98a" />
+                  <rect x="28" y="51" width="244" height="30" rx="6" fill="#e7f5eb" stroke="#a5d6b0" />
+                  <path d="m40 66 5 5 9-11" fill="none" stroke="#35834a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="61" y="69" fill="#28643a" font-size="10" font-weight="700">Usuario creado correctamente</text>
+                  <rect x="28" y="93" width="244" height="10" rx="4" fill="#dce5ef" />
+                  <rect x="28" y="112" width="190" height="8" rx="4" fill="#edf1f5" />
+                  <rect x="28" y="130" width="220" height="8" rx="4" fill="#edf1f5" />
+                </svg>
+                <h3><span>3</span> Mostrar resultado</h3>
+                <p>El navegador hace un nuevo <code>GET</code> y ve el listado con el mensaje flash.</p>
+              </article>
+            </div>
+
+            <p class="prg-takeaway">Al actualizar el listado, se repite el <code>GET</code>, no el envío del formulario.</p>
+          </div>
+        </section>
+
+        <!-- Slide 12: Uso responsable de la IA -->
         <section class="slide slide--ai" data-section="Metodología y flujo" aria-label="Uso responsable de inteligencia artificial">
           <div class="slide-content ai-content">
             <h2 class="section-heading">Uso responsable de la IA</h2>
@@ -293,14 +359,14 @@
           </div>
         </section>
 
-        <!-- Slide 11: ¿Preguntas? -->
+        <!-- Slide 13: ¿Preguntas? -->
         <section class="slide slide--cover" data-section="¿Preguntas?" aria-label="¿Preguntas?">
           <div class="slide-content cover-content">
             <h1 class="cover-title">¿Preguntas?</h1>
           </div>
         </section>
 
-        <!-- Slide 12: ¡Muchas gracias! -->
+        <!-- Slide 14: ¡Muchas gracias! -->
         <section class="slide slide--cover" data-section="¡Muchas gracias!" aria-label="¡Muchas gracias!">
           <div class="slide-content cover-content">
             <h1 class="cover-title">¡Muchas gracias!</h1>
@@ -322,7 +388,7 @@
     <div class="pager" id="pager" aria-live="polite">
       <span class="pager-current" id="pagerCurrent">1</span>
       <span class="pager-sep">/</span>
-      <span class="pager-total" id="pagerTotal">10</span>
+      <span class="pager-total" id="pagerTotal">14</span>
     </div>
 
   </div>

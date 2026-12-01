@@ -77,6 +77,7 @@
     sectionTitle.classList.toggle("is-blueprint", active.dataset.section === "Blueprints y rutas");
     sectionTitle.classList.toggle("is-mvc", active.dataset.section.startsWith("Patrón MVC"));
     sectionTitle.classList.toggle("is-ai", active.dataset.section === "Metodología y flujo");
+    sectionTitle.classList.toggle("is-prg", active.dataset.section === "Flujo PRG");
 
     // estado de los nodos
     nodeEls.forEach(function (n, i) {
